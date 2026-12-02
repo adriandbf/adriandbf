@@ -9,3 +9,12 @@ Currently an **AI & Analytics Intern at Bravella Health**, previously an
 My interests span reinforcement learning, cv, and making fun projects.
 
 [Portfolio](https://adrianfudge.com) • [LinkedIn](https://www.linkedin.com/in/adriandbf/) • [Email](mailto:adriandbfudge@gmail.com)
+
+### My year, carved
+
+<a href="https://github.com/adriandbf/github-carved">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/adriandbf/adriandbf/output/carved-dark.svg" />
+    <img alt="A marble bust being carved from my GitHub contributions this year" src="https://raw.githubusercontent.com/adriandbf/adriandbf/output/carved-light.svg" width="400" />
+  </picture>
+</a>
