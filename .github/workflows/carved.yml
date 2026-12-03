@@ -2,8 +2,10 @@ name: GitHub Carved
 
 on:
   schedule:
-    - cron: '17 6 * * *' # daily; cheap and keeps the repo active
+    - cron: '17 6 * * *' # daily
   workflow_dispatch:
+  push:
+    paths: [.github/workflows/carved.yml] # also runs right after this file changes
 
 permissions:
   contents: write
@@ -12,23 +14,6 @@ jobs:
   carve:
     runs-on: ubuntu-latest
     steps:
-      # Keeps the downloaded marble frames between runs.
-      - uses: actions/cache@v4
-        with:
-          path: ${{ runner.temp }}/carved-packs
-          key: carved-photoreal-marble@1.0.0-${{ github.run_id }}
-          restore-keys: carved-photoreal-marble@1.0.0-
+      # Publishes carved-light.svg and carved-dark.svg to the output branch.
+      # update_readme stays off: the README already has its own image section.
       - uses: adriandbf/github-carved@v1
-        with:
-          github_user_name: ${{ github.repository_owner }}
-          style_pack: photoreal-marble
-          outputs: |
-            dist/carved-light.svg
-            dist/carved-dark.svg?theme=dark
-      # Publishes the SVGs to the `output` branch, which the README embeds.
-      - uses: crazy-max/ghaction-github-pages@v4
-        with:
-          target_branch: output
-          build_dir: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
